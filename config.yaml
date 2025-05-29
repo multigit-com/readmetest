@@ -1,0 +1,152 @@
+# Konfiguracja README Docker Tester
+
+# Ustawienia Docker
+docker:
+  # Domyślna wersja Python
+  python_version: "3.9"
+
+  # Timeout dla budowania obrazu (sekundy)
+  build_timeout: 600
+
+  # Timeout dla wykonywania komend (sekundy)
+  command_timeout: 300
+
+  # Czy automatycznie usuwać kontenery po testach
+  auto_cleanup: true
+
+  # Maksymalna ilość pamięci dla kontenera (MB)
+  memory_limit: 512
+
+  # Maksymalna ilość CPU dla kontenera (cores)
+  cpu_limit: 1.0
+
+# Ustawienia parsowania README
+readme:
+  # Pliki README do przeszukania (w kolejności)
+  filenames:
+    - README.md
+    - readme.md
+    - README.rst
+    - README.txt
+    - INSTALL.md
+    - INSTALLATION.md
+
+  # Wzorce bloków kodu do analizy
+  code_block_patterns:
+    - '```(?:bash|shell|console|sh)?\n(.*?)```'
+    - '~~~(?:bash|shell|console|sh)?\n(.*?)~~~'
+    - '    (.+)'  # Indent-based code blocks
+
+  # Komendy do pominięcia (regex)
+  skip_commands:
+    - '^#.*'           # Komentarze
+    - '^//.*'          # Komentarze JS style
+    - '^\s*$'          # Puste linie
+    - '^cd\s+.*'       # cd komendy (problematyczne w kontenerach)
+    - '^source\s+.*'   # source komendy
+    - '^export\s+.*'   # export zmiennych
+
+  # Automatyczne dodawanie typowych komend instalacyjnych
+  auto_discover_commands: true
+
+# Ustawienia logowania
+logging:
+  # Poziom logowania (DEBUG, INFO, WARNING, ERROR)
+  level: INFO
+
+  # Format timestampu
+  timestamp_format: "%Y-%m-%d %H:%M:%S"
+
+  # Maksymalny rozmiar pliku loga (MB)
+  max_log_size: 10
+
+  # Ile starych logów zachować
+  backup_count: 5
+
+# Ustawienia raportowania błędów
+bug_reporting:
+  # Czy generować sugestie napraw
+  generate_suggestions: true
+
+  # Maksymalna długość output w raporcie (znaki)
+  max_output_length: 1000
+
+  # Czy dołączać stacktrace do raportów
+  include_stacktrace: true
+
+  # Kategorie błędów do analizy
+  error_categories:
+    - installation
+    - dependencies
+    - permissions
+    - syntax
+    - runtime
+    - network
+
+# Ustawienia analizy błędów
+error_analysis:
+  # Wzorce błędów i sugerowane naprawy
+  patterns:
+    pip_install:
+      - pattern: "permission denied"
+        suggestion: "Dodaj --user do pip install"
+      - pattern: "could not find a version"
+        suggestion: "Sprawdź dostępne wersje pakietu"
+      - pattern: "no matching distribution"
+        suggestion: "Użyj innej wersji Python lub pakietu"
+
+    python_execution:
+      - pattern: "modulenotfounderror"
+        suggestion: "Zainstaluj brakujące zależności"
+      - pattern: "no such file or directory"
+        suggestion: "Sprawdź ścieżkę do pliku"
+      - pattern: "syntax error"
+        suggestion: "Sprawdź składnię Python"
+
+    general:
+      - pattern: "command not found"
+        suggestion: "Zainstaluj brakujące narzędzie"
+      - pattern: "network.*error"
+        suggestion: "Sprawdź połączenie internetowe"
+
+# Ustawienia optymalizacji
+optimization:
+  # Czy używać cache dla obrazów Docker
+  use_docker_cache: true
+
+  # Czy wykonywać komendy równolegle (eksperymentalne)
+  parallel_execution: false
+
+  # Maksymalna liczba równoległych kontenerów
+  max_parallel_containers: 3
+
+  # Czy przerywać testy po pierwszym błędzie
+  fail_fast: false
+
+# Predefiniowane profile testowania
+profiles:
+  quick:
+    docker:
+      command_timeout: 60
+      memory_limit: 256
+    optimization:
+      fail_fast: true
+
+  thorough:
+    docker:
+      command_timeout: 900
+      memory_limit: 1024
+    bug_reporting:
+      include_stacktrace: true
+    optimization:
+      parallel_execution: false
+
+  ci:
+    docker:
+      auto_cleanup: true
+      command_timeout: 300
+    logging:
+      level: WARNING
+    optimization:
+      fail_fast: true
+      use_docker_cache: true

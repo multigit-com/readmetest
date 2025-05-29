@@ -1,0 +1,110 @@
+# Template Dockerfile używany przez ReadmeTester
+# Automatycznie generowany - nie edytuj ręcznie
+
+FROM python:{python_version}-slim
+
+# Metadata
+LABEL maintainer="README Docker Tester"
+LABEL description="Automated testing environment for Python projects"
+
+# Argumenty build-time
+ARG DEBIAN_FRONTEND=noninteractive
+
+# Zaktualizuj system i zainstaluj podstawowe narzędzia
+RUN apt-get update && apt-get install -y \
+    # Kompilatory i narzędzia budowania
+    gcc \
+    g++ \
+    make \
+    build-essential \
+    # Narzędzia sieciowe i systemu
+    curl \
+    wget \
+    git \
+    # Biblioteki dla Python packages
+    libffi-dev \
+    libssl-dev \
+    libxml2-dev \
+    libxslt1-dev \
+    libjpeg-dev \
+    libpng-dev \
+    zlib1g-dev \
+    # Narzędzia diagnostyczne
+    htop \
+    tree \
+    vim \
+    nano \
+    # Cleanup
+    && rm -rf /var/lib/apt/lists/* \
+    && apt-get clean
+
+# Ustaw locale
+RUN apt-get update && apt-get install -y locales \
+    && echo "pl_PL.UTF-8 UTF-8" >> /etc/locale.gen \
+    && echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen \
+    && locale-gen \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV LANG=en_US.UTF-8
+ENV LANGUAGE=en_US:en
+ENV LC_ALL=en_US.UTF-8
+
+# Zaktualizuj pip, setuptools, wheel
+RUN python -m pip install --no-cache-dir --upgrade \
+    pip \
+    setuptools \
+    wheel \
+    virtualenv
+
+# Zainstaluj popularne narzędzia Python
+RUN python -m pip install --no-cache-dir \
+    # Menedżery pakietów
+    poetry \
+    pipenv \
+    # Narzędzia testowe
+    pytest \
+    pytest-cov \
+    tox \
+    # Linting i formatowanie
+    black \
+    flake8 \
+    mypy \
+    # Jupyter dla interaktywnych projektów
+    jupyter \
+    # Popularne biblioteki
+    requests \
+    click \
+    pyyaml
+
+# Konfiguracja Poetry
+RUN poetry config virtualenvs.create false
+
+# Utwórz user non-root dla bezpieczeństwa
+RUN useradd --create-home --shell /bin/bash testuser \
+    && chown -R testuser:testuser /home/testuser
+
+# Ustaw katalog roboczy
+WORKDIR /app
+
+# Skopiuj projekt (będzie nadpisane przez volume mount)
+COPY . /app/
+
+# Nadaj uprawnienia
+RUN chown -R testuser:testuser /app
+
+# Przełącz na user non-root
+USER testuser
+
+# Zmienne środowiskowe
+ENV PYTHONPATH=/app
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PIP_NO_CACHE_DIR=1
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1
+
+# Domyślna komenda
+CMD ["/bin/bash"]
+
+# Healthcheck
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD python --version || exit 1

@@ -1,0 +1,150 @@
+# Lista projektów GitHub do testowania przez README Docker Tester
+# Format: nazwa|url|opis|tagi
+# lub po prostu: url
+
+# =============================================================================
+# 🐍 POPULARNE BIBLIOTEKI PYTHON
+# =============================================================================
+
+# HTTP i API
+requests|https://github.com/psf/requests|HTTP library for humans|http,api,popular
+httpx|https://github.com/encode/httpx|Next generation HTTP client|http,async,api
+
+# Web Frameworks
+flask|https://github.com/pallets/flask|Lightweight WSGI web framework|web,framework,micro
+django|https://github.com/django/django|High-level Python web framework|web,framework,orm,fullstack
+fastapi|https://github.com/tiangolo/fastapi|Modern, fast web framework for building APIs|web,api,async,performance
+
+# CLI Tools
+click|https://github.com/pallets/click|Python composable command line interface toolkit|cli,tools
+rich|https://github.com/Textualize/rich|Rich text and beautiful formatting in the terminal|cli,formatting,console
+typer|https://github.com/tiangolo/typer|Build great CLIs. Easy to code. Based on Python type hints|cli,modern
+
+# =============================================================================
+# 🤖 MACHINE LEARNING & DATA SCIENCE
+# =============================================================================
+
+# Core ML Libraries
+scikit-learn|https://github.com/scikit-learn/scikit-learn|Machine learning in Python|ml,sklearn,data-science
+tensorflow|https://github.com/tensorflow/tensorflow|End-to-end open source platform for machine learning|ml,tensorflow,google,deep-learning
+pytorch|https://github.com/pytorch/pytorch|Tensors and Dynamic neural networks|ml,pytorch,facebook,deep-learning
+
+# Data Processing
+pandas|https://github.com/pandas-dev/pandas|Powerful data structures for data analysis|data,pandas,analysis
+numpy|https://github.com/numpy/numpy|Fundamental package for scientific computing|scientific,numpy,math
+
+# Visualization
+matplotlib|https://github.com/matplotlib/matplotlib|Plotting with Python|visualization,plotting
+plotly|https://github.com/plotly/plotly.py|Interactive graphing library|visualization,interactive,plotly
+
+# =============================================================================
+# 🛠️ DEVELOPMENT TOOLS
+# =============================================================================
+
+# Package Management
+poetry|https://github.com/python-poetry/poetry|Python dependency management and packaging made easy|packaging,poetry,dependencies
+pipenv|https://github.com/pypa/pipenv|Python Development Workflow for Humans|packaging,workflow
+
+# Code Quality
+black|https://github.com/psf/black|Uncompromising Python code formatter|formatting,black,code-quality
+flake8|https://github.com/PyCQA/flake8|Tool for style guide enforcement|linting,style,code-quality
+mypy|https://github.com/python/mypy|Optional static typing for Python|typing,static-analysis
+
+# Testing
+pytest|https://github.com/pytest-dev/pytest|Simple powerful testing with Python|testing,pytest
+coverage|https://github.com/nedbat/coveragepy|Code coverage measurement for Python|testing,coverage
+
+# =============================================================================
+# 🚀 ASYNC & PERFORMANCE
+# =============================================================================
+
+# Async Frameworks
+aiohttp|https://github.com/aio-libs/aiohttp|Async http client/server framework|async,http,performance
+asyncio-mqtt|https://github.com/sbtinstruments/asyncio-mqtt|Idiomatic asyncio wrapper for paho-mqtt|async,mqtt,iot
+
+# Performance
+numba|https://github.com/numba/numba|NumPy aware dynamic Python compiler using LLVM|performance,jit,compilation
+cython|https://github.com/cython/cython|Python to C compiler|performance,c-extensions
+
+# =============================================================================
+# 🌐 WEB SCRAPING & APIs
+# =============================================================================
+
+# Web Scraping
+scrapy|https://github.com/scrapy/scrapy|Web crawling and web scraping framework|scraping,crawling,web
+beautifulsoup4|https://github.com/wention/BeautifulSoup4|Screen-scraping library|scraping,html,parsing
+selenium|https://github.com/SeleniumHQ/selenium|Web browser automation|automation,selenium,testing
+
+# API Development
+django-rest-framework|https://github.com/encode/django-rest-framework|Web APIs for Django|api,django,rest
+graphene|https://github.com/graphql-python/graphene|GraphQL framework for Python|api,graphql
+
+# =============================================================================
+# 🎮 GAME DEVELOPMENT & GRAPHICS
+# =============================================================================
+
+# Game Development
+pygame|https://github.com/pygame/pygame|Cross-platform set of Python modules designed for writing video games|games,pygame,graphics
+arcade|https://github.com/pythonarcade/arcade|Easy to use Python library for creating 2D arcade games|games,2d,arcade
+
+# =============================================================================
+# 🔧 UTILITIES & MISC
+# =============================================================================
+
+# File Processing
+openpyxl|https://github.com/openpyxl/openpyxl|Python library to read/write Excel files|excel,files,office
+pillow|https://github.com/python-pillow/Pillow|Python Imaging Library|images,pil,graphics
+
+# Configuration
+pydantic|https://github.com/pydantic/pydantic|Data validation using Python type hints|validation,typing,config
+python-dotenv|https://github.com/theskumar/python-dotenv|Load environment variables from .env file|config,environment
+
+# Cryptography & Security
+cryptography|https://github.com/pyca/cryptography|Package which provides cryptographic recipes and primitives|security,crypto
+bcrypt|https://github.com/pyca/bcrypt|Modern password hashing for Python|security,hashing,passwords
+
+# =============================================================================
+# 📚 DOCUMENTATION & BLOGS
+# =============================================================================
+
+# Documentation
+sphinx|https://github.com/sphinx-doc/sphinx|Python documentation generator|docs,documentation,sphinx
+mkdocs|https://github.com/mkdocs/mkdocs|Project documentation with Markdown|docs,markdown,static
+
+# =============================================================================
+# 🔬 EXPERIMENTAL & CUTTING EDGE
+# =============================================================================
+
+# Tylko URL (nazwa zostanie wyciągnięta automatycznie)
+https://github.com/microsoft/playwright-python
+https://github.com/psf/black
+https://github.com/encode/httpcore
+https://github.com/samuelcolvin/pydantic-core
+
+# =============================================================================
+# 🏢 ENTERPRISE & CORPORATE
+# =============================================================================
+
+# Database ORMs
+sqlalchemy|https://github.com/sqlalchemy/sqlalchemy|Python SQL toolkit and Object Relational Mapping|database,orm,sql
+tortoise-orm|https://github.com/tortoise/tortoise-orm|Familiar asyncio ORM for python|database,async,orm
+
+# Message Queues
+celery|https://github.com/celery/celery|Distributed Task Queue|queue,celery,distributed
+rq|https://github.com/rq/rq|Simple job queues for Python|queue,jobs,redis
+
+# Monitoring
+sentry-sdk|https://github.com/getsentry/sentry-python|Sentry SDK for Python|monitoring,errors,sentry
+
+# =============================================================================
+# 📊 PRZYKŁADY RÓŻNYCH FORMATÓW
+# =============================================================================
+
+# Format z opisem ale bez tagów
+poetry-example|https://github.com/python-poetry/poetry|Python dependency management tool
+
+# Minimalna forma - tylko nazwa i URL
+fastapi-minimal|https://github.com/tiangolo/fastapi
+
+# Format z wszystkimi polami
+complete-example|https://github.com/pallets/flask|Web framework|web,python,micro,wsgi
